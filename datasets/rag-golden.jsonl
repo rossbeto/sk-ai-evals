@@ -1,0 +1,4 @@
+{"id": "refund-window", "question": "Within how many days can I ask for a refund?", "expected_facts": ["30 days"], "expected_sources": ["policy.md"], "tags": ["policy"]}
+{"id": "refund-condition", "question": "Does the item need to be unused for a refund?", "expected_facts": ["unused"], "expected_sources": ["policy.md"], "tags": ["policy"]}
+{"id": "shipping-time", "question": "How long does shipping take?", "expected_facts": ["five days"], "expected_sources": ["shipping.md"], "tags": ["shipping"]}
+{"id": "ceo-name", "question": "What is the name of the company's CEO?", "answerable": false, "tags": ["unanswerable"]}

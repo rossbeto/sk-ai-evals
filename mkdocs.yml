@@ -1,0 +1,7 @@
+site_name: "sk-ai-evals"
+site_description: "sk-ai-evals: generated from the skeletons catalog"
+theme:
+  name: material
+nav:
+  - Home: index.md
+markdown_extensions: [admonition, tables, toc]

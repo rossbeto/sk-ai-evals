@@ -1,0 +1,11 @@
+[
+  {
+    "method": "POST",
+    "path": "/v1/messages",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": "{\"id\": \"msg_recorded\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [{\"type\": \"text\", \"text\": \"{\\\"score\\\": 5, \\\"faithful\\\": true, \\\"reasoning\\\": \\\"Correct and fully supported by the cited passage.\\\"}\"}], \"stop_reason\": \"end_turn\", \"stop_sequence\": null, \"usage\": {\"input_tokens\": 600, \"output_tokens\": 60, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 0}}"
+  }
+]

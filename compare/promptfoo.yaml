@@ -1,0 +1,17 @@
+# The same golden cases in promptfoo (npx promptfoo@0.126.0 eval -c compare/promptfoo.yaml). Not part of make ci.
+description: ai-rag golden set
+providers:
+  - id: http
+    config:
+      url: http://127.0.0.1:12100/api/v1/ask
+      method: POST
+      body: {question: "{{question}}"}
+      transformResponse: json.answer
+tests:
+  - vars: {question: Within how many days can I ask for a refund?}
+    assert:
+      - {type: icontains, value: 30 days}
+      - {type: llm-rubric, value: The answer is supported by the refund policy and cites it}
+  - vars: {question: What is the name of the company's CEO?}
+    assert:
+      - {type: llm-rubric, value: The answer says the documents do not contain this}

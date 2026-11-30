@@ -1,0 +1,111 @@
+[project]
+name = "sk-ai-evals"
+version = "0.1.0"
+description = "sk-ai-evals: generated from the skeletons catalog"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "the sk-ai-evals authors" }]
+dependencies = [
+  "anthropic>=2.14",
+  "httpx>=0.28",
+  "httpx2>=2.16",
+  "pydantic>=2.14",
+  "pydantic-settings>=2.16",
+  "structlog>=26.1",
+]
+
+[dependency-groups]
+dev = [
+  "basedpyright>=1.40",
+  "commitizen>=4.20",
+  "deptry>=0.25",
+  "import-linter>=2.17",
+  "mkdocs-material>=9.8",
+  "mypy>=2.4",
+  "pip-audit>=2.10",
+  "pre-commit>=4.7",
+  "pytest>=9.2",
+  "pytest-cov>=7.1",
+  "pytest-timeout>=2.4",
+  "ruff>=0.17",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sk_ai_evals"]
+
+[tool.importlinter]
+root_package = "sk_ai_evals"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "pure gate and code graders"
+type = "forbidden"
+source_modules = ["sk_ai_evals.gate", "sk_ai_evals.graders.code"]
+forbidden_modules = ["anthropic", "httpx", "httpx2"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["infra", "compare"]  # infra/ is its own project (make -C infra ci)
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PT", "DTZ", "C4", "PL", "TID", "ARG", "PTH"]
+ignore = ["PLR2004", "E501"]  # the formatter wraps code; long strings and comments are fine
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S603", "PLR0913", "ARG"]
+"scripts/**" = ["S", "PLR", "PTH", "C4"]
+
+[tool.ruff.lint.pylint]
+max-args = 8  # keyword-only arguments count too
+
+[tool.ruff.lint.isort]
+known-first-party = ["sk_ai_evals"]
+
+[tool.mypy]
+strict = true
+python_version = "3.14"
+files = ["src", "tests"]
+plugins = []
+
+[tool.basedpyright]
+include = ["src", "tests"]
+pythonVersion = "3.14"
+typeCheckingMode = "standard"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+markers = ["integration: needs Docker (Testcontainers); run with make test-int"]
+filterwarnings = ["error"]
+timeout = 120
+timeout_method = "thread"
+
+[tool.coverage.run]
+branch = true
+source = ["sk_ai_evals"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]
+
+[tool.deptry]
+known_first_party = ["sk_ai_evals"]
+
+[tool.deptry.per_rule_ignores]
+DEP002 = []
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version_provider = "pep621"
+tag_format = "v$version"
+update_changelog_on_bump = true
+
